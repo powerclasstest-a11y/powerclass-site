@@ -48,6 +48,9 @@
     document.getElementById('title').textContent = title;
     document.getElementById('sub').textContent = sub;
     var a = document.getElementById('open');
+    // A friend's invite code (?ref=ABC123) goes along so the app can fill it in at sign-up.
+    var ref = new URLSearchParams(location.search).get('ref');
+    if (ref && /^[A-Z0-9]{6}$/i.test(ref)) link += '?ref=' + ref.toUpperCase();
     a.href = 'powerclass://' + link;
     a.hidden = false;
   })();
