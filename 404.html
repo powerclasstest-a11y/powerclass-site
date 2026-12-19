@@ -8,15 +8,17 @@
 <meta property="og:title" content="POWERCLASS">
 <meta property="og:description" content="The racing app for modded cars.">
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230'/%3E%3Cg fill='%23fff' transform='translate(512 512) scale(1.15) rotate(16) translate(-512 -512)'%3E%3Cpath transform='translate(512 564)' d='M-20,-329.4A330,330 0 0 0 -20,329.4V195.0A196,196 0 0 1 -20,-195.0Z'/%3E%3Cpath transform='translate(512 460)' d='M20,-329.4A330,330 0 0 1 20,329.4V195.0A196,196 0 0 0 20,-195.0Z'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; background: #000; color: #fff; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; }
   main { margin: auto; width: 100%; max-width: 440px; padding: 40px 24px; text-align: center; }
-  .brand { letter-spacing: 3px; font-weight: 800; font-size: 13px; }
+  .brand svg { display: block; width: 230px; height: auto; margin: 0 auto; }
   h1 { font-size: 30px; line-height: 1.15; font-weight: 900; margin: 18px 0 10px; }
   p { color: #b5b5b5; margin: 0 0 28px; }
   .btn { display: block; width: 100%; border-radius: 14px; padding: 16px; font-weight: 800; font-size: 17px; text-decoration: none; margin-bottom: 12px; }
+  .btn[hidden] { display: none; }
   .primary { background: #fff; color: #000; }
   .ghost { border: 1px solid #333; color: #fff; }
   .small { font-size: 13px; color: #777; margin-top: 28px; }
@@ -25,7 +27,7 @@
 </head>
 <body>
 <main>
-  <div class="brand">POWERCLASS</div>
+  <div class="brand"><svg viewBox="8 24 1672 212" role="img" aria-label="POWERCLASS"><g fill="#fff" transform="translate(-30 -10) scale(.273) rotate(16 512 512)"><path transform="translate(512 564)" d="M-20,-329.4A330,330 0 0 0 -20,329.4V195.0A196,196 0 0 1 -20,-195.0Z"/><path transform="translate(512 460)" d="M20,-329.4A330,330 0 0 1 20,329.4V195.0A196,196 0 0 0 20,-195.0Z"/></g><g fill="none" stroke="#fff" stroke-width="20" transform="translate(300 80)"><path transform="translate(0)" d="M0,100V0H68a24,24 0 0 1 24,24V38a24,24 0 0 1 -24,24H0"/><path transform="translate(138)" d="M24,0H76a24,24 0 0 1 24,24V76a24,24 0 0 1 -24,24H24a24,24 0 0 1 -24,-24V24a24,24 0 0 1 24,-24Z"/><path transform="translate(284)" d="M0,0V76a24,24 0 0 0 24,24H112a24,24 0 0 0 24,-24V0M68,8V100"/><path transform="translate(466)" d="M84,0H0V100H84M0,50H76"/><path transform="translate(596)" d="M0,100V0H70a24,24 0 0 1 24,24V36a24,24 0 0 1 -24,24H0M54,60L94,100"/><path transform="translate(736)" d="M92,0H24a24,24 0 0 0 -24,24V76a24,24 0 0 0 24,24H92"/><path transform="translate(874)" d="M0,0V100H80"/><path transform="translate(1000)" d="M0,100V24a24,24 0 0 1 24,-24H74a24,24 0 0 1 24,24V100M0,62H98"/><path transform="translate(1144)" d="M88,0H24a24,24 0 0 0 -24,24V26a24,24 0 0 0 24,24H66a24,24 0 0 1 24,24V76a24,24 0 0 1 -24,24H2"/><path transform="translate(1280)" d="M88,0H24a24,24 0 0 0 -24,24V26a24,24 0 0 0 24,24H66a24,24 0 0 1 24,24V76a24,24 0 0 1 -24,24H2"/></g></svg></div>
   <h1 id="title">Page not found</h1>
   <p id="sub">This link doesn’t go anywhere.</p>
   <a id="open" class="btn primary" href="/" hidden>Open in POWERCLASS</a>
