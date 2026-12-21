@@ -4,31 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>POWERCLASS</title>
-<meta name="description" content="The racing app for modded cars. Find your class. Link up. Settle it at the strip.">
+<meta name="description" content="The whole car scene in one app. Get a text when POWERCLASS drops.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230'/%3E%3Cg fill='%23fff' transform='translate(512 512) scale(1.15) rotate(16) translate(-512 -512)'%3E%3Cpath transform='translate(512 564)' d='M-20,-329.4A330,330 0 0 0 -20,329.4V195.0A196,196 0 0 1 -20,-195.0Z'/%3E%3Cpath transform='translate(512 460)' d='M20,-329.4A330,330 0 0 1 20,329.4V195.0A196,196 0 0 0 20,-195.0Z'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root { color-scheme: dark; }
-  body { margin: 0; min-height: 100vh; background: #000; color: #fff; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; }
-  main { margin: auto; max-width: 640px; padding: 40px 24px; }
-  .brand svg { display: block; width: 230px; height: auto; }
-  h1 { font-size: clamp(36px, 9vw, 56px); line-height: 1.05; font-weight: 900; margin: 18px 0 14px; }
-  p { color: #b5b5b5; font-size: 17px; margin: 0 0 28px; }
-  .soon { display: inline-block; background: #fff; color: #000; font-weight: 800; border-radius: 12px; padding: 14px 22px; }
-  footer { margin-top: 48px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100svh; background: #000; color: #fff; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; }
+  main { margin: auto; width: 100%; max-width: 560px; padding: 32px 20px; }
+  .brand svg { display: block; width: 210px; max-width: 100%; height: auto; }
+  h1 { font-size: clamp(44px, 13vw, 76px); line-height: .98; letter-spacing: -.02em; font-weight: 900; margin: 28px 0 14px; }
+  p { color: #b5b5b5; font-size: 17px; margin: 0 0 24px; }
+  form { background: #0e0e0e; border: 1px solid #262626; border-radius: 20px; padding: 18px; }
+  label.title { display: block; font-weight: 800; font-size: 18px; margin-bottom: 10px; }
+  .phone { display: flex; align-items: center; background: #1c1c1c; border: 1px solid #333; border-radius: 12px; }
+  .phone span { padding-left: 14px; color: #a0a0a0; font-weight: 700; }
+  .phone input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font: inherit; font-size: 19px; font-weight: 700; padding: 14px 12px 14px 8px; }
+  .phone input::placeholder { color: #7d7d7d; font-weight: 500; }
+  .phone:focus-within { border-color: #fff; }
+  .agree { display: flex; gap: 12px; margin: 14px 0; font-size: 13px; line-height: 1.45; color: #b5b5b5; cursor: pointer; }
+  .agree input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #fff; }
+  button { width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: #fff; color: #000; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: default; }
+  a:focus-visible, button:focus-visible, .agree input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .msg { color: #fff; font-weight: 700; font-size: 15px; margin: 12px 0 0; }
+  .msg:empty { display: none; }
+  .trap { position: absolute; left: -9999px; }
+  .done { background: #fff; color: #000; border-radius: 20px; padding: 22px 20px; }
+  .done h2 { margin: 0 0 4px; font-size: 26px; font-weight: 900; line-height: 1.15; }
+  .done p { color: #333; font-size: 16px; margin: 0 0 16px; }
+  .done button { background: #000; color: #fff; }
+  .done button:focus-visible { outline-color: #000; }
+  [hidden] { display: none !important; }
+  footer { margin-top: 32px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-size: 14px; }
   a { color: #fff; }
 </style>
 </head>
 <body>
 <main>
   <div class="brand"><svg viewBox="8 24 1672 212" role="img" aria-label="POWERCLASS"><g fill="#fff" transform="translate(-30 -10) scale(.273) rotate(16 512 512)"><path transform="translate(512 564)" d="M-20,-329.4A330,330 0 0 0 -20,329.4V195.0A196,196 0 0 1 -20,-195.0Z"/><path transform="translate(512 460)" d="M20,-329.4A330,330 0 0 1 20,329.4V195.0A196,196 0 0 0 20,-195.0Z"/></g><g fill="none" stroke="#fff" stroke-width="20" transform="translate(300 80)"><path transform="translate(0)" d="M0,100V0H68a24,24 0 0 1 24,24V38a24,24 0 0 1 -24,24H0"/><path transform="translate(138)" d="M24,0H76a24,24 0 0 1 24,24V76a24,24 0 0 1 -24,24H24a24,24 0 0 1 -24,-24V24a24,24 0 0 1 24,-24Z"/><path transform="translate(284)" d="M0,0V76a24,24 0 0 0 24,24H112a24,24 0 0 0 24,-24V0M68,8V100"/><path transform="translate(466)" d="M84,0H0V100H84M0,50H76"/><path transform="translate(596)" d="M0,100V0H70a24,24 0 0 1 24,24V36a24,24 0 0 1 -24,24H0M54,60L94,100"/><path transform="translate(736)" d="M92,0H24a24,24 0 0 0 -24,24V76a24,24 0 0 0 24,24H92"/><path transform="translate(874)" d="M0,0V100H80"/><path transform="translate(1000)" d="M0,100V24a24,24 0 0 1 24,-24H74a24,24 0 0 1 24,24V100M0,62H98"/><path transform="translate(1144)" d="M88,0H24a24,24 0 0 0 -24,24V26a24,24 0 0 0 24,24H66a24,24 0 0 1 24,24V76a24,24 0 0 1 -24,24H2"/><path transform="translate(1280)" d="M88,0H24a24,24 0 0 0 -24,24V26a24,24 0 0 0 24,24H66a24,24 0 0 1 24,24V76a24,24 0 0 1 -24,24H2"/></g></svg></div>
-  <h1>Find your class.<br>Link up.<br>Settle it at the strip.</h1>
-  <p>The racing app for modded cars. Meet builds in your power class, cruise, shoot and show up to race nights.</p>
-  <div class="soon">Coming soon to iPhone and Android</div>
+  <h1>Build.<br>Meet.<br>Race.</h1>
+  <p>The whole car scene in one app. Put your build in its power class, find cars near you, and pull up to meets, cruises and race nights.</p>
+  <form id="f" novalidate>
+    <label class="title" for="n">Get a text when it drops.</label>
+    <div class="phone"><span aria-hidden="true">+1</span><input id="n" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(305) 000-0000" maxlength="20" aria-describedby="m" required></div>
+    <label class="agree"><input id="a" type="checkbox"><span id="c">I’m 18 or older and I agree to get recurring automated marketing texts from POWERCLASS (AVX Labs LLC) at this number about the app launch, updates and events. Agreeing isn’t a condition of buying anything. Up to 4 messages a month. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</span></label>
+    <input class="trap" id="w" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button id="b" type="submit">Text me at launch</button>
+    <div class="msg" id="m" role="alert"></div>
+  </form>
+  <div class="done" id="d" tabindex="-1" hidden>
+    <h2>You’re on the list.</h2>
+    <p>We’ll text you when POWERCLASS is out.</p>
+    <button id="s" type="button">Send it to a friend</button>
+  </div>
   <footer>
     <a href="/terms">Terms of Service</a>
     <a href="/privacy">Privacy Policy</a>
     <a href="mailto:support@powerclass.app">support@powerclass.app</a>
   </footer>
 </main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var API = 'https://rtiprnsbklbshchaxxpv.supabase.co/rest/v1/rpc/join_text_list', KEY = 'sb_publishable_7GK8buE0Zf3_BZoDITHT0A_PY_30FLj', VERSION = '2026-12-20';
+  var digits = function (v) { v = v.replace(/\D/g, ''); return (v.length > 10 && v[0] === '1' ? v.slice(1) : v).slice(0, 10); };
+  var say = function (t) { $('m').textContent = t || ''; };
+  $('n').addEventListener('input', function (e) {
+    say(); if (e.inputType && e.inputType.indexOf('delete') === 0) return;
+    if (this.selectionStart !== this.value.length) return;
+    var d = digits(this.value); this.value = d.length > 6 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : d.length > 3 ? '(' + d.slice(0, 3) + ') ' + d.slice(3) : d;
+  });
+  $('a').addEventListener('change', function () { say(); });
+  $('f').addEventListener('submit', async function (e) {
+    e.preventDefault(); if ($('b').disabled) return;
+    var d = digits($('n').value);
+    if (!/^[2-9][0-8]\d[2-9]\d{6}$/.test(d)) { say('Enter a 10-digit US mobile number.'); $('n').focus(); return; }
+    if (!$('a').checked) { say('Check the box so we know we can text you.'); $('a').focus(); return; }
+    say(); $('b').disabled = true; $('b').textContent = 'Adding you…';
+    try {
+      var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({
+        number: d, agreed: true, version: VERSION, came_from: new URLSearchParams(location.search).get('from') || null, website: $('w').value || null }) });
+      if (r.ok) { $('f').hidden = true; $('d').hidden = false; $('d').focus(); return; }
+      var j = await r.json().catch(function () { return {}; });
+      say(j.code === 'P0001' ? j.message : 'That didn’t go through. Try again in a minute.');
+    } catch (x) { say('No connection. Check your signal and try again.'); }
+    $('b').disabled = false; $('b').textContent = 'Text me at launch';
+  });
+  $('s').addEventListener('click', async function () {
+    var u = location.origin + '/?from=friend';
+    try { if (navigator.share) { await navigator.share({ title: 'POWERCLASS', text: 'The whole car scene in one app.', url: u }); return; } await navigator.clipboard.writeText(u); this.textContent = 'Link copied'; }
+    catch (x) { if (x.name !== 'AbortError') this.textContent = 'powerclass.app'; }
+  });
+})();
+</script>
 </body>
 </html>
